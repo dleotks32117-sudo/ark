@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>키워드 선택기 by PT</title>
+<style>
+  body {
+    font-family: "맑은 고딕", sans-serif;
+    text-align: center;
+    margin: 40px;
+    background-color: #f8f9fb;
+  }
+  h2 { font-weight: bold; }
+  .buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn {
+    min-width: 110px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #0078ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 15px;
+  }
+  .btn:hover {
+    background: #005fcc;
+  }
+  .btn.selected {
+    background: #ff9900;
+  }
+  #result {
+    margin-top: 25px;
+    font-size: 16px;
+    font-family: Consolas, monospace;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    width: 80%;
+    height: 50px;
+    resize: none;
+  }
+  #copyBtn {
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  #copyBtn:hover {
+    background: #222;
+  }
+</style>
+</head>
+<body>
+
+<h2>키워드 선택기</h2>
+<p>키워드를 클릭하면 순서대로 자동 정렬됩니다</p>
+
+<div id="buttons" class="buttons-container"></div>
+
+<textarea id="result" readonly></textarea><br>
+<button id="copyBtn">복사</button>
+
+<script>
+const keywords = ["Ela", "라플란드 더 데칸덴차", "비르투오사", "슈", "에이야파들라 더 크비트 아스카", "엑시아 더", "위", "위셔델", "키린R", "텍사스 디 오메르토사"];
+let selected = new Set();
+
+const buttonsDiv = document.getElementById("buttons");
+const resultBox = document.getElementById("result");
+
+keywords.forEach(k => {
+  const btn = document.createElement("button");
+  btn.textContent = k;
+  btn.className = "btn";
+  btn.onclick = () => {
+    if (selected.has(k)) selected.delete(k);
+    else selected.add(k);
+    btn.classList.toggle("selected");
+    updateResult();
+  };
+  buttonsDiv.appendChild(btn);
+});
+
+function updateResult() {
+  const ordered = keywords.filter(k => selected.has(k));
+  const formatted = ordered.map(k => (["슈","위"].includes(k) ? k + " " : k));
+  resultBox.value = formatted.join(".*");
+}
+
+document.getElementById("copyBtn").onclick = () => {
+  if (!resultBox.value.trim()) return alert("복사할 내용이 없습니다!");
+  navigator.clipboard.writeText(resultBox.value);
+  alert("복사 완료!");
+};
+</script>
+
+</body>
+</html>
